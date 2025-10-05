@@ -1,0 +1,613 @@
+/* --- App Grid Layout --- */
+.app-grid-container {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Header, Main (stretches), Footer */
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto; /* Center the main content */
+  z-index: 1; /* Ensures main content is above the background */
+}
+
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow); }
+  50% { box-shadow: 0 0 25px var(--primary-glow), 0 0 40px var(--primary-glow); }
+  100% { box-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow); }
+}
+
+/* --- Glass Container (for most pages) --- */
+.container {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 700px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.text-center {
+  text-align: center;
+}
+
+h2 {
+  color: var(--primary-glow);
+  text-shadow: 0 0 5px var(--primary-glow);
+  margin-bottom: 1.5rem;
+}
+
+/* --- Navbar --- */
+.navbar {
+  grid-row: 1; /* For CSS Grid */
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  background: rgba(10, 25, 47, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 2; /* Ensures navbar is above background */
+}
+
+.navbar-title {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: var(--glass-border);
+  color: var(--primary-glow);
+  text-shadow: 0 0 5px var(--primary-glow);
+}
+
+/* --- Footer --- */
+.app-footer {
+  grid-row: 3; /* For CSS Grid */
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 25, 47, 0.5);
+  border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.8rem;
+  color: #aaa;
+  z-index: 2; /* Ensures footer is above background */
+}
+
+
+/* --- Buttons --- */
+.btn {
+  padding: 12px 24px;
+  border: 1px solid var(--primary-glow);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background: transparent;
+  color: var(--primary-glow);
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background: var(--primary-glow);
+  color: var(--bg-color);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.btn-primary.pulse {
+  animation: pulse 2.5s infinite;
+}
+
+.btn:hover {
+  box-shadow: 0 0 25px var(--primary-glow), 0 0 40px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+/* --- Input Select Page --- */
+.card-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  flex: 1;
+  padding: 1.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-icon {
+  font-size: 3rem;
+  color: var(--primary-glow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--primary-glow);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--glass-border);
+}
+.card:hover .card-icon {
+  transform: scale(1.2);
+  text-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* --- Form Styles --- */
+.input-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  color: #aaa;
+}
+
+.form-group input {
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--glass-border);
+  background-color: rgba(0,0,0,0.2);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.form-submit-btn {
+  grid-column: 1 / -1; /* Span across both columns */
+  justify-self: center;
+  margin-top: 1rem;
+}
+
+
+/* --- CSV Upload --- */
+.file-upload-wrapper {
+  border: 2px dashed var(--glass-border);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--primary-glow);
+    background-color: var(--glass-border);
+}
+
+.file-name {
+  font-style: italic;
+  color: #ccc;
+}
+
+
+/* --- Result Page --- */
+.result-display {
+  padding: 2rem;
+  border-radius: 10px;
+  margin: 2rem 0;
+  border: 1px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.result-positive {
+  border-color: #2ecc71;
+  box-shadow: 0 0 20px #2ecc71;
+}
+
+.result-negative {
+  border-color: #e74c3c;
+  box-shadow: 0 0 20px #e74c3c;
+}
+
+.result-icon {
+    font-size: 4rem;
+}
+.result-positive .result-icon { color: #2ecc71; }
+.result-negative .result-icon { color: #e74c3c; }
+
+.confidence-score {
+    font-size: 1.2rem;
+}
+.confidence-score span {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* --- Loading Page Animation --- */
+.loading-animation .scanner {
+  width: 100%;
+  height: 200px;
+  background-image:
+    radial-gradient(ellipse 50% 100% at 50% 0%, rgba(0, 191, 255, 0.2), transparent),
+    linear-gradient(to right, transparent, var(--primary-glow), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 80% 3px;
+  background-position: center top, center bottom;
+  position: relative;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.loading-animation .scanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 10px white, 0 0 20px var(--primary-glow);
+  animation: scan 3.5s linear infinite;
+}
+
+.loading-animation p {
+  margin-top: 1rem;
+  color: #aaa;
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(200px); }
+}
+
+
+.landing-container {
+  width: 100%;
+  max-width: 1000px; /* Wider container for the landing page */
+  animation: fadeIn 0.8s ease-out;
+  padding: 2rem 1rem;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: white; 
+  text-shadow: 0 0 15px var(--primary-glow);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  max-width: 750px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- Features Section --- */
+.features-section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border-color: var(--primary-glow);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  color: var(--primary-glow);
+  margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.feature-card p {
+  line-height: 1.6;
+  color: #ccc;
+}
+
+/* --- Impact Section --- */
+.impact-section {
+  padding: 4rem 0;
+}
+
+.impact-section p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  max-width: 800px;
+  margin: 2rem auto 0 auto;
+  color: #ccc;
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .navbar { padding: 0 1rem; }
+  .navbar-title { font-size: 1.2rem; }
+  .card-container, .input-form { flex-direction: column; display: flex; }
+
+  /* Landing Page Responsive */
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================= */
+/* === BACKGROUND ANIMATIONS (REVISED) === */
+/* ========================================= */
+
+.background-animations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  --comet-play-state: running;
+  /* UPDATED DURATION: 15s on + 3s off = 18s total */
+  animation: scene-controller 18s linear infinite;
+}
+
+/* UPDATED keyframes to match 18s cycle */
+@keyframes scene-controller {
+  /* Comets run for the first 3s */
+  0%, 16% { --comet-play-state: running; }
+  /* Comets pause for the 15s the moon is visible */
+  17%, 99% { --comet-play-state: paused; }
+  100% { --comet-play-state: running; }
+}
+
+/* --- The Moon --- */
+.moon {
+  position: absolute;
+  top: 10%;
+  left: 75%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #fff, 0 0 50px #fff, inset -15px 0 20px rgba(0,0,0,0.3);
+  background: #f5f3ce;
+  /* UPDATED DURATION: 18s total cycle */
+  animation: moon-phase 10s linear infinite;
+}
+
+/* UPDATED keyframes for 15s visible, 3s invisible */
+@keyframes moon-phase {
+  /* 0-16.6% = 3s invisible period */
+   /* 0-27.7% = 5s invisible period */
+  0%, 50%{
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  /* 16.7%-100% = 15s visible period */
+  50%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* --- Realistic Comets --- */
+.comet {
+  position: absolute;
+  top: var(--top-offset, 0);
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff, 0 0 16px #fff, 0 0 24px var(--primary-glow);
+  animation-name: comet-fall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  animation-play-state: var(--comet-play-state);
+}
+
+.comet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.4), transparent);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(var(--rotate));
+  animation-name: comet-tail;
+  animation-timing-function: inherit;
+  animation-iteration-count: inherit;
+  animation-play-state: inherit;
+  animation-duration: inherit;
+  animation-delay: inherit;
+}
+
+@keyframes comet-fall {
+  0% { transform: translate(var(--start-x), var(--start-y)); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--end-x), var(--end-y)); opacity: 0; }
+}
+
+@keyframes comet-tail {
+  0%, 10% { width: 0; }
+  40%, 60% { width: 200px; }
+  100% { width: 0; }
+}
+
+/* Comet Variations */
+.comet:nth-child(2) {
+  --top-offset: 5%; --start-x: 90vw; --start-y: 0vh; --end-x: 50vw; --end-y: 50vh; --rotate: -40deg;
+  animation-duration: 14s; animation-delay: -3s;
+}
+.comet:nth-child(3) {
+  --top-offset: 15%; --start-x: 100vw; --start-y: 20vh; --end-x: 40vw; --end-y: 80vh; --rotate: -55deg;
+  animation-duration: 18s; animation-delay: -5s;
+}
+.comet:nth-child(4) {
+  --top-offset: 30%; --start-x: 80vw; --start-y: -10vh; --end-x: 10vw; --end-y: 60vh; --rotate: -30deg;
+  animation-duration: 12s; animation-delay: -8s;
+}
+.comet:nth-child(5) {
+  --top-offset: 5%; --start-x: 110vw; --start-y: 50vh; --end-x: 60vw; --end-y: 100vh; --rotate: -65deg;
+  animation-duration: 16s; animation-delay: -1s;
+}
+.comet:nth-child(6) {
+  --top-offset: 50%; --start-x: 90vw; --start-y: -20vh; --end-x: -10vw; --end-y: 70vh; --rotate: -25deg;
+  animation-duration: 15s; animation-delay: -10s;
+}
+
+/* --- Twinkling Stars --- */
+.twinkling-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px #fff;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.background-animations > div.twinkling-star {
+    animation-play-state: var(--comet-play-state);
+}
+/* Individual star positions and timings */
+.background-animations > div:nth-child(8).twinkling-star {
+  top: 30%; left: 10%; animation-duration: 5s; animation-delay: -1s;
+}
+.background-animations > div:nth-child(9).twinkling-star {
+  top: 50%; left: 40%; animation-duration: 4s; animation-delay: -3s;
+}
+.background-animations > div:nth-child(10).twinkling-star {
+  top: 80%; left: 20%; animation-duration: 6s; animation-delay: -0.5s;
+}
+.background-animations > div:nth-child(11).twinkling-star {
+  top: 15%; left: 35%; animation-duration: 3s; animation-delay: -2.5s;
+}
+.background-animations > div:nth-child(12).twinkling-star {
+  top: 90%; left: 45%; animation-duration: 5s; animation-delay: -4s;
+}
+.background-animations > div:nth-child(13).twinkling-star {
+  top: 5%; left: 25%; animation-duration: 4.5s; animation-delay: -0.2s;
+}
+.background-animations > div:nth-child(14).twinkling-star {
+  top: 45%; left: 5%; animation-duration: 7s; animation-delay: -5s;
+}
+.background-animations > div:nth-child(15).twinkling-star {
+  top: 70%; left: 38%; animation-duration: 3.5s; animation-delay: -1.8s;
+}
+.background-animations > div:nth-child(16).twinkling-star {
+  top: 95%; left: 15%; animation-duration: 5.5s; animation-delay: -3.3s;
+}
+.background-animations > div:nth-child(17).twinkling-star {
+  top: 65%; left: 28%; animation-duration: 6.5s; animation-delay: -0.8s;
+}
+.background-animations > div:nth-child(18).twinkling-star {
+  top: 25%; left: 55%; animation-duration: 5s; animation-delay: -1.2s;
+}
+.background-animations > div:nth-child(19).twinkling-star {
+  top: 55%; left: 95%; animation-duration: 4.5s; animation-delay: -3.5s;
+}
+.background-animations > div:nth-child(20).twinkling-star {
+  top: 85%; left: 60%; animation-duration: 6.5s; animation-delay: -0.8s;
+}
+.background-animations > div:nth-child(21).twinkling-star {
+  top: 5%; left: 85%; animation-duration: 3.5s; animation-delay: -2.8s;
+}
+.background-animations > div:nth-child(22).twinkling-star {
+  top: 95%; left: 90%; animation-duration: 5.5s; animation-delay: -4.2s;
+}

@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&display=swap');
+
+:root {
+  --primary-glow: #00bfff; /* Deep Sky Blue */
+  --secondary-glow: #ff4500; /* OrangeRed */
+  --text-color: #e0e0e0;
+  --bg-color: #00010f;
+  --glass-bg: rgba(10, 25, 47, 0.6);
+  --glass-border: rgba(0, 191, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Exo 2', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  background-image: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
